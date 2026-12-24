@@ -49,6 +49,7 @@ function LeadTable({
             <tr>
               <SortHeader field="contactName" label="Contact" />
               <th>Company</th>
+              <th>Main Requirement</th>
               <th>Phone / Email</th>
               <th>Source</th>
               <SortHeader field="expectedValue" label="Value" />
@@ -71,6 +72,15 @@ function LeadTable({
                   </Link>
                 </td>
                 <td className="text-crm-secondary">{lead.company || "—"}</td>
+                <td>
+                  {lead.mainRequirement ? (
+                    <span className="crm-badge crm-badge-primary">
+                      {lead.mainRequirement}
+                    </span>
+                  ) : (
+                    <span className="small text-crm-muted">—</span>
+                  )}
+                </td>
                 <td>
                   <div className="small fw-medium">{lead.phone}</div>
                   {lead.email && (
@@ -146,6 +156,13 @@ function LeadTable({
                   <div className="small text-crm-secondary text-truncate">
                     {lead.company || lead.source || "—"}
                   </div>
+                  {lead.mainRequirement && (
+                    <div className="mt-1">
+                      <span className="crm-badge crm-badge-primary">
+                        {lead.mainRequirement}
+                      </span>
+                    </div>
+                  )}
                 </div>
                 <StatusBadge type="stage" value={lead.stage} />
               </div>

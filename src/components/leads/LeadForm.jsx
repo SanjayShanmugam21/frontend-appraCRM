@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { LEAD_SOURCES } from "../../utils/constants";
+import { LEAD_SOURCES, MAIN_REQUIREMENTS } from "../../utils/constants";
 import { toDateTimeLocalValue } from "../../utils/formatDate";
 import {
   validateName,
@@ -43,6 +43,7 @@ function LeadForm({
         : "",
     owner: initialValues.owner?._id || initialValues.owner || "",
     nextFollowUp: toDateTimeLocalValue(initialValues.nextFollowUp),
+    mainRequirement: initialValues.mainRequirement || "",
     requirement: initialValues.requirement || "",
   });
   const [errors, setErrors] = useState({});
@@ -72,6 +73,12 @@ function LeadForm({
         return value ? "" : "Please assign an active team member";
       case "nextFollowUp":
         return validateDateTime(value, { required: false, label: "Next follow-up" });
+      case "mainRequirement":
+        return value
+          ? MAIN_REQUIREMENTS.includes(value)
+            ? ""
+            : "Please select a valid main requirement"
+          : "Main requirement is required";
       case "requirement":
         return validateOptionalText(value, { label: "Requirement", max: 2000 });
       default:
@@ -123,6 +130,7 @@ function LeadForm({
       expectedValue:
         form.expectedValue === "" ? 0 : Number(form.expectedValue),
       owner: form.owner,
+      mainRequirement: form.mainRequirement,
       requirement: form.requirement.trim(),
     };
 
@@ -149,6 +157,11 @@ function LeadForm({
   const sourceOptions = LEAD_SOURCES.map((source) => ({
     value: source,
     label: source,
+  }));
+
+  const mainRequirementOptions = MAIN_REQUIREMENTS.map((req) => ({
+    value: req,
+    label: req,
   }));
 
   return (
@@ -268,6 +281,21 @@ function LeadForm({
         </div>
 
         <div className="col-12 col-md-6">
+          <Select
+            name="mainRequirement"
+            label="Main Requirement"
+            value={form.mainRequirement}
+            onChange={handleChange}
+            onBlur={handleBlur}
+            options={mainRequirementOptions}
+            placeholder="Select Main Requirement"
+            error={errors.mainRequirement}
+            className="mb-0"
+            required
+          />
+        </div>
+
+        <div className="col-12 col-md-6">
           <Input
             name="nextFollowUp"
             type="datetime-local"
@@ -283,7 +311,7 @@ function LeadForm({
         <div className="col-12">
           <div className="d-flex justify-content-between align-items-center mb-1">
             <label htmlFor="lead-requirement" className="form-label mb-0">
-              Requirement / Notes
+              Requirement Details
             </label>
             <span className="small text-crm-muted">
               {form.requirement.length} / 2000
@@ -295,7 +323,7 @@ function LeadForm({
             rows={4}
             maxLength={2000}
             className={`form-control ${errors.requirement ? "is-invalid" : ""}`}
-            placeholder="Briefly describe the customer's requirement..."
+            placeholder="Enter detailed customer requirements (e.g., 5-page business website with contact form and admin dashboard)..."
             value={form.requirement}
             onChange={handleChange}
             onBlur={handleBlur}

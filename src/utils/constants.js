@@ -35,6 +35,16 @@ export const LEAD_SOURCES = [
   "Other",
 ];
 
+export const MAIN_REQUIREMENTS = [
+  "Website Development",
+  "Mobile App Development",
+  "E-commerce Website",
+  "Digital Marketing",
+  "UI/UX Design",
+  "Software Development",
+  "Other",
+];
+
 export const ACTIVITY_LABELS = {
   LEAD_CREATED: "Lead Created",
   LEAD_UPDATED: "Lead Updated",

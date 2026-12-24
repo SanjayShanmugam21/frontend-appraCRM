@@ -339,8 +339,18 @@ function LeadDetails() {
             <div className="small text-crm-muted mb-1">Created On</div>
             <div className="fw-medium small">{formatDate(lead.createdAt)}</div>
           </div>
-          <div className="col-12 col-md-6">
-            <div className="small text-crm-muted mb-1">Requirement</div>
+          <div className="col-12 col-md-3">
+            <div className="small text-crm-muted mb-1">Main Requirement</div>
+            {lead.mainRequirement ? (
+              <span className="crm-badge crm-badge-primary">
+                {lead.mainRequirement}
+              </span>
+            ) : (
+              <div className="small text-crm-muted">Not specified</div>
+            )}
+          </div>
+          <div className="col-12 col-md-3">
+            <div className="small text-crm-muted mb-1">Requirement Details</div>
             <div className="small" style={{ whiteSpace: "pre-wrap" }}>
               {lead.requirement || "No requirement details added yet."}
             </div>

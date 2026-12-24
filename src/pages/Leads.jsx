@@ -4,7 +4,12 @@ import useDebounce from "../hooks/useDebounce";
 import useLeads from "../hooks/useLeads";
 import * as leadService from "../services/leadService";
 import * as teamService from "../services/teamService";
-import { LEAD_STAGES, STAGE_META, LEAD_SOURCES } from "../utils/constants";
+import {
+  LEAD_STAGES,
+  STAGE_META,
+  LEAD_SOURCES,
+  MAIN_REQUIREMENTS,
+} from "../utils/constants";
 import SearchBar from "../components/common/SearchBar";
 import Select from "../components/common/Select";
 import Pagination from "../components/common/Pagination";
@@ -24,6 +29,7 @@ function Leads() {
   const [stageFilter, setStageFilter] = useState("");
   const [ownerFilter, setOwnerFilter] = useState("");
   const [sourceFilter, setSourceFilter] = useState("");
+  const [mainRequirementFilter, setMainRequirementFilter] = useState("");
   const [sortBy, setSortBy] = useState("createdAt");
   const [sortOrder, setSortOrder] = useState("desc");
   const [page, setPage] = useState(1);
@@ -57,7 +63,15 @@ function Leads() {
   // Reset to page 1 when filters or search change
   useEffect(() => {
     setPage(1);
-  }, [debouncedSearch, stageFilter, ownerFilter, sourceFilter, sortBy, sortOrder]);
+  }, [
+    debouncedSearch,
+    stageFilter,
+    ownerFilter,
+    sourceFilter,
+    mainRequirementFilter,
+    sortBy,
+    sortOrder,
+  ]);
 
   const queryParams = useMemo(
     () => ({
@@ -65,12 +79,22 @@ function Leads() {
       stage: stageFilter,
       owner: ownerFilter,
       source: sourceFilter,
+      mainRequirement: mainRequirementFilter,
       sortBy,
       sortOrder,
       page,
       limit: 10,
     }),
-    [debouncedSearch, stageFilter, ownerFilter, sourceFilter, sortBy, sortOrder, page]
+    [
+      debouncedSearch,
+      stageFilter,
+      ownerFilter,
+      sourceFilter,
+      mainRequirementFilter,
+      sortBy,
+      sortOrder,
+      page,
+    ]
   );
 
   const { leads, pagination, loading, error, setError, refetch } =
@@ -86,7 +110,11 @@ function Leads() {
   };
 
   const hasActiveFilters = Boolean(
-    searchInput || stageFilter || ownerFilter || sourceFilter
+    searchInput ||
+      stageFilter ||
+      ownerFilter ||
+      sourceFilter ||
+      mainRequirementFilter
   );
 
   const handleResetFilters = () => {
@@ -94,6 +122,7 @@ function Leads() {
     setStageFilter("");
     setOwnerFilter("");
     setSourceFilter("");
+    setMainRequirementFilter("");
     setSortBy("createdAt");
     setSortOrder("desc");
     setPage(1);
@@ -149,6 +178,11 @@ function Leads() {
     label: source,
   }));
 
+  const mainRequirementOptions = MAIN_REQUIREMENTS.map((req) => ({
+    value: req,
+    label: req,
+  }));
+
   return (
     <div className="d-flex flex-column gap-3">
       {successMsg && (
@@ -177,11 +211,23 @@ function Leads() {
       {/* Search & Filters Card */}
       <div className="crm-card p-3">
         <div className="row g-2 align-items-center">
-          <div className="col-12 col-lg-4">
+          <div className="col-12 col-lg-3">
             <SearchBar
               value={searchInput}
               onChange={setSearchInput}
               placeholder="Search name, company, or phone..."
+            />
+          </div>
+
+          <div className="col-6 col-md-4 col-lg-2">
+            <Select
+              name="mainRequirementFilter"
+              value={mainRequirementFilter}
+              onChange={(e) => setMainRequirementFilter(e.target.value)}
+              options={mainRequirementOptions}
+              placeholder="All requirements"
+              className="mb-0"
+              aria-label="Filter by main requirement"
             />
           </div>
 
@@ -209,19 +255,19 @@ function Leads() {
             />
           </div>
 
-          <div className="col-6 col-md-4 col-lg-2">
+          <div className="col-6 col-md-4 col-lg-1">
             <Select
               name="sourceFilter"
               value={sourceFilter}
               onChange={(e) => setSourceFilter(e.target.value)}
               options={sourceOptions}
-              placeholder="All sources"
+              placeholder="Sources"
               className="mb-0"
               aria-label="Filter by source"
             />
           </div>
 
-          <div className="col-6 col-lg-2 d-flex justify-content-end gap-2">
+          <div className="col-12 col-md-8 col-lg-2 d-flex justify-content-end gap-2">
             {hasActiveFilters && (
               <Button
                 variant="outline"
