@@ -2,7 +2,7 @@ import axios from "axios";
 import { TOKEN_STORAGE_KEY } from "../utils/constants";
 
 const BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || "https://backend-appra-crm-xuew.vercel.app/api";
+  import.meta.env.VITE_API_BASE_URL || "https://backend-appracrm.onrender.com/api";
 
 // Simple callback slot so AuthContext can react to 401s without circular imports
 let unauthorizedHandler = null;
